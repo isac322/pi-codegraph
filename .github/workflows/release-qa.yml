@@ -10,7 +10,7 @@ on:
       omp-version:
         description: Pinned OMP version used by integration lanes
         required: false
-        default: 18.14.0
+        default: 19.8.9
         type: string
       include-quality:
         description: Run the Node quality matrix in this reusable workflow
