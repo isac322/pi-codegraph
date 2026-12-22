@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.3](https://github.com/isac322/pi-codegraph/compare/pi-codegraph-v0.5.2...pi-codegraph-v0.5.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* keep the prompt cache stable and update CodeGraph to 1.6.7 ([#34](https://github.com/isac322/pi-codegraph/issues/34)) ([0e72b96](https://github.com/isac322/pi-codegraph/commit/0e72b9611c3d4a034504a1edcc9823cdf312f8a1))
+
 ## [0.5.2](https://github.com/isac322/pi-codegraph/compare/pi-codegraph-v0.5.1...pi-codegraph-v0.5.2) (2026-10-30)
 
 
