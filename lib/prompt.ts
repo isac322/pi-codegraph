@@ -18,7 +18,9 @@ export function buildCodeGraphPrompt({
   return [
     "CodeGraph structural tools are available for this workspace.",
     `Active project: ${cwd}`,
-    `Index state: ${state}${status.lastSyncAt ? `; last sync: ${status.lastSyncAt}` : ""}`,
+    // Hosts cache the prompt prefix, so volatile values such as the last sync
+    // time must stay out of this text.
+    `Index state: ${state}`,
     projectRule,
     "Use codegraph_explore first for broad architecture and flow questions, codegraph_search for symbol locations, and codegraph_files for project structure.",
     "Use codegraph_node with file to read indexed source and see dependents; use symbol with file or line to disambiguate definitions.",
