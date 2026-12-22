@@ -35,10 +35,7 @@ export interface CodeGraphOwnershipInspector {
 }
 
 type ArtifactKind =
-  | "writer.pid"
-  | "rebuild.pid"
-  | "daemon.pid"
-  | "codegraph.lock";
+  "writer.pid" | "rebuild.pid" | "daemon.pid" | "codegraph.lock";
 
 interface ArtifactRecord {
   kind: ArtifactKind;
@@ -132,7 +129,7 @@ function parseDaemonPid(raw: string): number | undefined {
       return undefined;
     return value.pid as number;
   } catch {
-    // CodeGraph 1.6.2 also accepts the legacy plain-decimal daemon pid.
+    // CodeGraph 1.6.7 also accepts the legacy plain-decimal daemon pid.
     return parsePid(raw);
   }
 }
@@ -278,7 +275,7 @@ async function stableSnapshot(
   return second;
 }
 
-// CodeGraph 1.6.2 mcp/writer-lock.js publishes a complete JSON record by
+// CodeGraph 1.6.7 mcp/writer-lock.js publishes a complete JSON record by
 // linking it into rebuild.pid exclusively. assertNoRebuild then prevents new
 // project opens while this live process owns the rebuild intent. Unlike
 // upstream stale-lock recovery, GC never clears someone else's lock.
