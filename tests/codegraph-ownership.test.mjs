@@ -38,7 +38,7 @@ async function fixture(t) {
   return { indexStore, indexPath, sourcePath };
 }
 
-// A separate process exercises the pinned 1.6.2 rebuild admission protocol,
+// A separate process exercises the pinned 1.6.7 rebuild admission protocol,
 // O_EXCL contention, signal-0 liveness, and a real retained database FD.
 async function ownerProcess(t, indexPath) {
   const child = spawn(

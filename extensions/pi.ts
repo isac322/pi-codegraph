@@ -160,6 +160,14 @@ export default async function piCodeGraphExtension(
     const status = await workspaceSummary(cwd, settings.excludedProjectRoots);
     if (status.state === "excluded") return;
     const guidance = buildCodeGraphPrompt({ runtime: "pi", cwd, status });
+    // Returning systemPrompt forces the whole prompt and breaks Pi's prompt
+    // cache. Sections avoid that, but older hosts lack them and a prompt that
+    // is already forced ignores them.
+    const options = event.systemPromptOptions;
+    if (options?.sections && options.forceSystemPrompt === undefined) {
+      options.sections.codegraph = guidance;
+      return;
+    }
     return {
       systemPrompt: event.systemPrompt
         ? `${event.systemPrompt}\n\n${guidance}`

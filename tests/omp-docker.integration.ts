@@ -271,7 +271,7 @@ async function main(): Promise<void> {
   await testDisabledPromptInjection();
 
   const { stdout: ompVersion } = await execFileAsync(ompBin, ["--version"]);
-  assert.match(ompVersion, /18\.14\.0/);
+  assert.match(ompVersion, /19\.8\.9/);
 
   const discoveryModule = "@oh-my-pi/pi-coding-agent/discovery";
   const mcpModule = "@oh-my-pi/pi-coding-agent/mcp";

@@ -11,6 +11,12 @@ const file = {
     "File path or basename. Use it alone with codegraph_node to read a file, or with a symbol to select one definition.",
 };
 
+const listOffset = {
+  type: "number",
+  default: 0,
+  description: "Number of results to skip, to page past limit.",
+};
+
 const readOnlyAnnotations = {
   readOnlyHint: true,
   destructiveHint: false,
@@ -122,7 +128,7 @@ export const codegraphTools: readonly CodeGraphTool[] = Object.freeze([
       pattern: { type: "string" },
       format: {
         type: "string",
-        enum: ["tree", "flat", "grouped"],
+        enum: ["tree", "flat", "grouped", "package"],
         default: "tree",
       },
       includeMetadata: { type: "boolean", default: true },
@@ -146,6 +152,7 @@ export const codegraphTools: readonly CodeGraphTool[] = Object.freeze([
         symbol: { type: "string" },
         file,
         limit: { type: "number", default: 20 },
+        offset: listOffset,
         projectPath,
       },
       ["symbol"],
@@ -167,6 +174,7 @@ export const codegraphTools: readonly CodeGraphTool[] = Object.freeze([
         symbol: { type: "string" },
         file,
         limit: { type: "number", default: 20 },
+        offset: listOffset,
         projectPath,
       },
       ["symbol"],
@@ -211,7 +219,11 @@ export const codegraphTools: readonly CodeGraphTool[] = Object.freeze([
           type: "string",
           description: "Specific symbols, files, or code terms to explore.",
         },
-        maxFiles: { type: "number", default: 12 },
+        maxFiles: {
+          type: "number",
+          description:
+            "Maximum number of files to return source from, 1-20. Omit it to use a default sized to the project.",
+        },
         projectPath,
       },
       ["query"],
